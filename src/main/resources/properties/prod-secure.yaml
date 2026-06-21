@@ -1,0 +1,6 @@
+# All secrets properly encrypted
+customer:
+  db:
+    password: "![ENC(xA1bB2cC3dD4eE5fF6gG7hH8iI9jJ0kK1)]"
+api:
+  client_secret: "![ENC(lL2mM3nN4oO5pP6qQ7rR8sS9tT0uU1vV2)]"

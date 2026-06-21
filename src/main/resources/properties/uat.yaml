@@ -1,0 +1,15 @@
+http:
+  port: "8081"
+mule:
+  env: "uat"
+api:
+  autodiscovery:
+    id: "18542400"
+  client_id: "uat-cust-sys-client-id"
+customer:
+  db:
+    host: "customer-db.uat.company.com"
+    port: "5432"
+    name: "customer_uat"
+  cache:
+    ttl: "300"

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+
+  <!-- WARROOM-TEST S4 API-1: CLEAN - all phases should PASS -->
+  <flow name="get-customer-sys-flow">
+    <http:listener config-ref="HTTP_Listener_Config" path="/sys/customers/{id}" method="GET"/>
+    <logger level="INFO" message="Customer sys lookup: #[attributes.uriParams.id]"/>
+    <error-handler ref="Global_Error_Handler"/>
+  </flow>
+
+  <flow name="upsert-customer-sys-flow">
+    <http:listener config-ref="HTTP_Listener_Config" path="/sys/customers" method="POST"/>
+    <logger level="INFO" message="Customer upsert - ref: #[payload.customerId]"/>
+    <error-handler ref="Global_Error_Handler"/>
+  </flow>
+
+</mule>

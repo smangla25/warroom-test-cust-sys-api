@@ -1,0 +1,16 @@
+# WARROOM-TEST S4 cust-sys-api: ALL CLEAN - should pass all phases
+http:
+  port: "8081"
+mule:
+  env: "prod"
+api:
+  autodiscovery:
+    id: "18542600"
+  client_id: "prod-cust-sys-client-id"
+customer:
+  db:
+    host: "customer-db.prod.company.com"
+    port: "5432"
+    name: "customer_prod"
+  cache:
+    ttl: "3600"
